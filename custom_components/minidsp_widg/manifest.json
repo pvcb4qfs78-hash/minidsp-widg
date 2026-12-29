@@ -1,0 +1,13 @@
+{
+  "domain": "minidsp_widg",
+  "name": "miniDSP WI-DG",
+  "codeowners": ["@pvcb4qfs78-hash"],
+  "config_flow": true,
+  "dependencies": ["network"],
+  "documentation": "https://github.com/pvcb4qfs78-hash/minidsp-widg",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/pvcb4qfs78-hash/minidsp-widg/issues",
+  "requirements": [],
+  "version": "0.3.1"
+}

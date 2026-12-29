@@ -1,0 +1,48 @@
+{
+  "entity": {
+    "button": {
+      "volume_up": {
+        "default": "mdi:volume-plus"
+      },
+      "volume_down": {
+        "default": "mdi:volume-minus"
+      },
+      "mute_toggle": {
+        "default": "mdi:volume-mute"
+      },
+      "preset_1": {
+        "default": "mdi:numeric-1-box"
+      },
+      "preset_2": {
+        "default": "mdi:numeric-2-box"
+      },
+      "preset_3": {
+        "default": "mdi:numeric-3-box"
+      },
+      "preset_4": {
+        "default": "mdi:numeric-4-box"
+      }
+    },
+    "number": {
+      "volume": {
+        "default": "mdi:volume-high"
+      }
+    },
+    "select": {
+      "preset": {
+        "default": "mdi:tune-vertical"
+      },
+      "source": {
+        "default": "mdi:import"
+      }
+    },
+    "switch": {
+      "mute": {
+        "default": "mdi:volume-high",
+        "state": {
+          "on": "mdi:volume-off"
+        }
+      }
+    }
+  }
+}

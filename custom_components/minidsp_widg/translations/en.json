@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "pick": {
+        "title": "WI-DG found",
+        "description": "Choose your WI-DG, or type a different IP address. The miniDSP must be on and connected to it by USB. Close the miniDSP app first.",
+        "data": {
+          "host": "WI-DG"
+        }
+      },
+      "manual": {
+        "title": "No new WI-DG found",
+        "description": "Enter the IP address of your WI-DG. The miniDSP must be on and connected to it by USB. Close the miniDSP app first.\n\nAddresses checked: {checked}\n\nHome Assistant's own address: {own}\n\nFound, but already set up: {configured}",
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "For example 192.168.1.50"
+        }
+      },
+      "reconfigure": {
+        "description": "Enter the new IP address of your WI-DG.",
+        "data": {
+          "host": "IP address"
+        },
+        "data_description": {
+          "host": "For example 192.168.1.50"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No answer from a miniDSP at this address. Check the address, that the miniDSP is on, and that the miniDSP app is closed.",
+      "unsupported_model": "This miniDSP is not a 2x4 HD, the only model supported."
+    },
+    "abort": {
+      "already_configured": "This WI-DG is already set up.",
+      "reconfigure_successful": "The address was changed."
+    }
+  },
+  "entity": {
+    "button": {
+      "volume_up": {
+        "name": "Volume up"
+      },
+      "volume_down": {
+        "name": "Volume down"
+      },
+      "mute_toggle": {
+        "name": "Mute toggle"
+      },
+      "preset_1": {
+        "name": "Preset 1"
+      },
+      "preset_2": {
+        "name": "Preset 2"
+      },
+      "preset_3": {
+        "name": "Preset 3"
+      },
+      "preset_4": {
+        "name": "Preset 4"
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volume"
+      }
+    },
+    "select": {
+      "preset": {
+        "name": "Preset"
+      },
+      "source": {
+        "name": "Source",
+        "state": {
+          "analog": "Analog",
+          "toslink": "TOSLINK",
+          "usb": "USB"
+        }
+      }
+    },
+    "switch": {
+      "mute": {
+        "name": "Mute"
+      }
+    }
+  }
+}

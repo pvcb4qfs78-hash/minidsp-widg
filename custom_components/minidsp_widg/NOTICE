@@ -1,0 +1,13 @@
+miniDSP WI-DG for Home Assistant
+
+client.py and discovery.py in custom_components/minidsp_widg, and
+tools/test_widg.py, contain protocol details ported from Rust to Python, with modifications, from:
+
+  minidsp-rs by Mathieu Rene
+  https://github.com/mrene/minidsp-rs
+  revision 8e987f9d16c580482eda1b52692b3238c18d7ab8
+  Licensed under the Apache License, Version 2.0 (see LICENSE)
+
+tests/ also uses example messages from that project.
+
+This project is not affiliated with or endorsed by miniDSP or minidsp-rs.
