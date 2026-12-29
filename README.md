@@ -30,20 +30,23 @@ numbers can differ.
 
 ## Install
 
-1. In Home Assistant, open **HACS**.
-2. Open the three-dot menu and choose **Custom repositories**.
-3. Enter `https://github.com/pvcb4qfs78-hash/minidsp-widg`, choose **Integration** as the
-   type, and add it.
-4. Find **miniDSP WI-DG** in HACS and choose **Download**.
-5. Restart Home Assistant.
-6. Go to **Settings > Devices & services > Add integration** and search for
+1. Click this button, then open the link in your Home Assistant:
+
+   [![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=pvcb4qfs78-hash&repository=minidsp-widg&category=integration)
+
+   If the button doesn't work, open **HACS**, choose **Custom repositories** from the
+   three-dot menu, enter `https://github.com/pvcb4qfs78-hash/minidsp-widg` and choose
+   **Integration** as the type. Then find **miniDSP WI-DG** in HACS.
+2. Choose **Download**.
+3. Restart Home Assistant.
+4. Go to **Settings > Devices & services > Add integration** and search for
    **miniDSP WI-DG**.
-7. Close the miniDSP app. Home Assistant searches for the WI-DG for up
+5. Close the miniDSP app. Home Assistant searches for the WI-DG for up
    to 15 seconds. Choose it from the list, or enter its IP address if it isn't found.
 
 To install without HACS, copy `custom_components/minidsp_widg` into the
 `custom_components` folder in your Home Assistant configuration folder, then
-continue from step 5.
+continue from step 3.
 
 If the IP address changes later, open the integration, then choose
 **Reconfigure** from the entry's three-dot menu.
