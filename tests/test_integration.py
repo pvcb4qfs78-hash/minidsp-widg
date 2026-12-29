@@ -206,10 +206,9 @@ async def test_ui_already_configured(hass, entry) -> None:
 
 
 async def test_ui_change_address(hass, entry) -> None:
+    hass.config_entries.async_update_entry(entry, data={"host": "127.0.0.9"})
     flow = await entry.start_reconfigure_flow(hass)
-    flow = await hass.config_entries.flow.async_configure(
-        flow["flow_id"], {"host": "localhost"}
-    )
+    flow = await hass.config_entries.flow.async_configure(flow["flow_id"], DATA)
     await hass.async_block_till_done()
     assert flow["reason"] == "reconfigure_successful"
-    assert entry.data == {"host": "localhost"}
+    assert entry.data == DATA

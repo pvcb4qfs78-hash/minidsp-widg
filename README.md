@@ -4,6 +4,10 @@ Control a **miniDSP 2x4 HD** connected to a **WI-DG** from Home Assistant.
 Home Assistant talks to the WI-DG directly over your network. You don't need
 minidspd, an add-on or another computer.
 
+This project is heavily based on
+[minidsp-rs](https://github.com/mrene/minidsp-rs) by Mathieu Rene, see
+[Thanks](#thanks).
+
 | Control | What it does |
 |---|---|
 | Volume | Master volume, -127 to 0 dB in steps of 0.5 |
@@ -150,6 +154,17 @@ output if you report an issue.
 `pip install -r requirements_test.txt`, then `pytest`. If a library is missing
 something, install again with Home Assistant's `package_constraints.txt`, as
 `.github/workflows/validate.yml` does.
+
+## Thanks
+
+A big thank you to **Mathieu Rene** ([@mrene](https://github.com/mrene)), the author
+of [minidsp-rs](https://github.com/mrene/minidsp-rs), and to everyone who has
+contributed to it. This integration is heavily based on their work: how to talk to
+the miniDSP and the WI-DG, what each command means and how to find a WI-DG on the
+network all come from minidsp-rs. Without it, this project would not exist.
+
+If you want to control your miniDSP from a computer, or need more models or
+features, take a look at minidsp-rs.
 
 ## License
 
