@@ -67,7 +67,7 @@
     "choose_preset": {
       "service": "mdi:tune-vertical"
     },
-    "choose_source": {
+    "choose_input": {
       "service": "mdi:import"
     }
   }

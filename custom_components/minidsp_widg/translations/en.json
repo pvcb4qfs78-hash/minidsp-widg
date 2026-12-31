@@ -71,7 +71,7 @@
         "name": "Preset"
       },
       "source": {
-        "name": "Source",
+        "name": "Input",
         "state": {
           "analog": "Analog",
           "toslink": "TOSLINK",
@@ -138,19 +138,19 @@
         }
       }
     },
-    "choose_source": {
-      "name": "Choose source",
+    "choose_input": {
+      "name": "Choose input",
       "description": "Switches the miniDSP to another input.",
       "fields": {
-        "source": {
-          "name": "Source",
+        "input": {
+          "name": "Input",
           "description": "The input to switch to."
         }
       }
     }
   },
   "selector": {
-    "source": {
+    "input": {
       "options": {
         "analog": "Analog",
         "toslink": "TOSLINK",

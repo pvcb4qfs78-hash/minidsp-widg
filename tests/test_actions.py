@@ -30,7 +30,7 @@ async def entry(hass, widg):
         ("unmute", {}, [1, 1, 74, 0]),
         ("toggle_mute", {}, [1, 1, 74, 0]),
         ("choose_preset", {"preset": "4"}, [3, 1, 74, 1]),
-        ("choose_source", {"source": "usb"}, [1, 2, 74, 1]),
+        ("choose_input", {"input": "usb"}, [1, 2, 74, 1]),
     ],
 )
 async def test_actions(hass, widg, entry, action, data, settings) -> None:
@@ -46,7 +46,7 @@ async def test_actions(hass, widg, entry, action, data, settings) -> None:
         ("volume_up", {"step": -1}),
         ("set_volume", {"volume": 3}),
         ("choose_preset", {"preset": 5}),
-        ("choose_source", {"source": "hdmi"}),
+        ("choose_input", {"input": "hdmi"}),
     ],
 )
 async def test_wrong_values(hass, widg, entry, action, data) -> None:
@@ -84,4 +84,9 @@ async def test_general_actions_for_the_whole_device(hass, entry) -> None:
         for item in er.async_entries_for_config_entry(registry, entry.entry_id)
         if item.entity_category is not None
     }
-    assert hidden == {"switch.minidsp_mute"}
+    assert hidden == {
+        "number.minidsp_volume",
+        "select.minidsp_input",
+        "select.minidsp_preset",
+        "switch.minidsp_mute",
+    }

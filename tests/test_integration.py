@@ -46,7 +46,7 @@ async def test_states(hass, entry) -> None:
     assert states(hass) == {
         "number.minidsp_volume": "-37.0",
         "switch.minidsp_mute": "on",
-        "select.minidsp_source": "toslink",
+        "select.minidsp_input": "toslink",
         "select.minidsp_preset": "2",
     }
 
@@ -56,7 +56,7 @@ async def test_states(hass, entry) -> None:
     [
         ("number", "set_value", "volume", {"value": -20.5}, "-20.5"),
         ("switch", "turn_off", "mute", {}, "off"),
-        ("select", "select_option", "source", {"option": "usb"}, "usb"),
+        ("select", "select_option", "input", {"option": "usb"}, "usb"),
         ("select", "select_option", "preset", {"option": "4"}, "4"),
     ],
 )

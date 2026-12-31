@@ -46,9 +46,9 @@ ACTIONS: dict[str, tuple[dict[vol.Marker, Any], Action]] = {
         },
         lambda client, data: client.set_preset(data["preset"] - 1),
     ),
-    "choose_source": (
-        {vol.Required("source"): vol.In(SOURCES)},
-        lambda client, data: client.set_source(SOURCES.index(data["source"])),
+    "choose_input": (
+        {vol.Required("input"): vol.In(SOURCES)},
+        lambda client, data: client.set_source(SOURCES.index(data["input"])),
     ),
 }
 

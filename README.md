@@ -12,7 +12,7 @@ This project is heavily based on
 |---|---|
 | Volume | Master volume, -127 to 0 dB in steps of 0.5 |
 | Mute | Mutes all outputs (on = muted) |
-| Source | Analog, TOSLINK or USB |
+| Input | Analog, TOSLINK or USB |
 | Preset | Preset 1 to 4 |
 | Remote buttons | Volume up, Volume down (1 dB per press), Mute toggle, Preset 1 to 4 |
 
@@ -25,7 +25,7 @@ the remote show up shortly afterwards.
 - The miniDSP must be on and connected to the WI-DG by USB.
 - Reserve the WI-DG's IP address in your router so that it doesn't change.
 
-Only the 2x4 HD is supported. Setup refuses other models, because their source
+Only the 2x4 HD is supported. Setup refuses other models, because their input
 numbers can differ.
 
 ## Install
@@ -125,14 +125,10 @@ search for the action by name:
 | Set volume | -127 to 0 dB |
 | Mute, Unmute, Toggle mute | |
 | Choose preset | 1 to 4 |
-| Choose source | Analog, TOSLINK or USB |
+| Choose input | Analog, TOSLINK or USB |
 
-Home Assistant also lists general actions: **Button** presses the remote buttons,
-**Number** is the volume, and **Select** is the source and preset.
-
-For **Press button** and **Select**, first pick one entity, such as *Volume up* or
-*Preset*. Used on the whole miniDSP, **Press button** presses every button, including
-all four presets, and **Select** can change the source and the preset together.
+Home Assistant also lists **Press button**. First pick one button, such as *Volume
+up*. Used on the whole miniDSP, it presses every button, including all four presets.
 
 ## If the WI-DG isn't found automatically
 

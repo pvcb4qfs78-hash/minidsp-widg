@@ -1,6 +1,7 @@
 """Source and preset."""
 
 from homeassistant.components.select import SelectEntity
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -22,7 +23,15 @@ async def async_setup_entry(
     )
 
 
-class SourceSelect(WidgEntity, SelectEntity):
+class WidgSelect(WidgEntity, SelectEntity):
+    """A list to choose from."""
+
+    # Hides the unclear "Select" actions for the whole device. The integration's own
+    # actions take their place.
+    _attr_entity_category = EntityCategory.CONFIG
+
+
+class SourceSelect(WidgSelect):
     """The active input."""
 
     _attr_options = list(SOURCES)
@@ -44,7 +53,7 @@ class SourceSelect(WidgEntity, SelectEntity):
         )
 
 
-class PresetSelect(WidgEntity, SelectEntity):
+class PresetSelect(WidgSelect):
     """The active preset, numbered from 1 as in the miniDSP app."""
 
     _attr_options = [str(number + 1) for number in range(PRESET_COUNT)]

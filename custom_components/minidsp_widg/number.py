@@ -1,7 +1,7 @@
 """Master volume."""
 
 from homeassistant.components.number import NumberEntity, NumberMode
-from homeassistant.const import SIGNAL_STRENGTH_DECIBELS
+from homeassistant.const import SIGNAL_STRENGTH_DECIBELS, EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -23,6 +23,10 @@ async def async_setup_entry(
 
 class VolumeNumber(WidgEntity, NumberEntity):
     """Master volume in dB."""
+
+    # Hides the unclear "Number" actions for the whole device. The integration's own
+    # actions take their place.
+    _attr_entity_category = EntityCategory.CONFIG
 
     _attr_mode = NumberMode.SLIDER
     _attr_native_min_value = MIN_VOLUME

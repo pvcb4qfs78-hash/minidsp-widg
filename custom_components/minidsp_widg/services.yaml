@@ -70,14 +70,14 @@ choose_preset:
         select:
           options: ["1", "2", "3", "4"]
 
-choose_source:
+choose_input:
   target:
     entity:
       - integration: minidsp_widg
   fields:
-    source:
+    input:
       required: true
       selector:
         select:
-          translation_key: source
+          translation_key: input
           options: [analog, toslink, usb]
