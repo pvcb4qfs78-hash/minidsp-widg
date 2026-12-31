@@ -3,6 +3,7 @@
 from typing import Any
 
 from homeassistant.components.switch import SwitchEntity
+from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -23,6 +24,10 @@ async def async_setup_entry(
 
 class MuteSwitch(WidgEntity, SwitchEntity):
     """On means muted."""
+
+    # Hides the unclear "Switch" actions for the whole device. The integration's own
+    # mute actions take their place.
+    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator: WidgCoordinator) -> None:
         """Set up the mute control."""

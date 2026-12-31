@@ -127,9 +127,12 @@ search for the action by name:
 | Choose preset | 1 to 4 |
 | Choose source | Analog, TOSLINK or USB |
 
-Home Assistant also lists general actions for the same controls: **Number** is the
-volume, **Switch** is mute, and **Select** is the source and preset. Avoid **Select**
-for the whole miniDSP, because it changes the source and the preset together.
+Home Assistant also lists general actions: **Button** presses the remote buttons,
+**Number** is the volume, and **Select** is the source and preset.
+
+For **Press button** and **Select**, first pick one entity, such as *Volume up* or
+*Preset*. Used on the whole miniDSP, **Press button** presses every button, including
+all four presets, and **Select** can change the source and the preset together.
 
 ## If the WI-DG isn't found automatically
 

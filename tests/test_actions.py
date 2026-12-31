@@ -4,6 +4,7 @@ import pytest
 import voluptuous as vol
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import entity_registry as er
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.minidsp_widg.const import DOMAIN
@@ -75,9 +76,12 @@ async def test_wrong_targets(hass, widg, entry) -> None:
     assert widg.settings[3] == 1
 
 
-async def test_pressing_the_whole_device_presses_nothing(hass, widg, entry) -> None:
-    device = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)[0]
-    await hass.services.async_call(
-        "button", "press", {}, target={"device_id": device.id}, blocking=True
-    )
-    assert widg.settings == [1, 1, 74, 1]
+async def test_general_actions_for_the_whole_device(hass, entry) -> None:
+    """Entities with a category are left out when the whole device is chosen."""
+    registry = er.async_get(hass)
+    hidden = {
+        item.entity_id
+        for item in er.async_entries_for_config_entry(registry, entry.entry_id)
+        if item.entity_category is not None
+    }
+    assert hidden == {"switch.minidsp_mute"}

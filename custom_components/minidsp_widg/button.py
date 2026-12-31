@@ -4,7 +4,6 @@ from collections.abc import Awaitable, Callable
 from functools import partial
 
 from homeassistant.components.button import ButtonEntity
-from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
@@ -39,9 +38,6 @@ async def async_setup_entry(
 
 class WidgButton(WidgEntity, ButtonEntity):
     """One button of the remote."""
-
-    # Without a category, "Press button" for the whole device would press them all.
-    _attr_entity_category = EntityCategory.CONFIG
 
     def __init__(self, coordinator: WidgCoordinator, key: str, action: Action) -> None:
         """Set up the button."""
