@@ -1,0 +1,83 @@
+volume_up:
+  target:
+    entity:
+      - integration: minidsp_widg
+  fields:
+    step:
+      default: 1
+      selector:
+        number:
+          min: 0.5
+          max: 20
+          step: 0.5
+          unit_of_measurement: dB
+          mode: box
+
+volume_down:
+  target:
+    entity:
+      - integration: minidsp_widg
+  fields:
+    step:
+      default: 1
+      selector:
+        number:
+          min: 0.5
+          max: 20
+          step: 0.5
+          unit_of_measurement: dB
+          mode: box
+
+set_volume:
+  target:
+    entity:
+      - integration: minidsp_widg
+  fields:
+    volume:
+      required: true
+      example: -40
+      selector:
+        number:
+          min: -127
+          max: 0
+          step: 0.5
+          unit_of_measurement: dB
+          mode: slider
+
+mute:
+  target:
+    entity:
+      - integration: minidsp_widg
+
+unmute:
+  target:
+    entity:
+      - integration: minidsp_widg
+
+toggle_mute:
+  target:
+    entity:
+      - integration: minidsp_widg
+
+choose_preset:
+  target:
+    entity:
+      - integration: minidsp_widg
+  fields:
+    preset:
+      required: true
+      selector:
+        select:
+          options: ["1", "2", "3", "4"]
+
+choose_source:
+  target:
+    entity:
+      - integration: minidsp_widg
+  fields:
+    source:
+      required: true
+      selector:
+        select:
+          translation_key: source
+          options: [analog, toslink, usb]

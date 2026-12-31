@@ -84,5 +84,78 @@
         "name": "Mute"
       }
     }
+  },
+  "services": {
+    "volume_up": {
+      "name": "Volume up",
+      "description": "Makes the miniDSP louder, up to 0 dB.",
+      "fields": {
+        "step": {
+          "name": "Step",
+          "description": "How many dB louder."
+        }
+      }
+    },
+    "volume_down": {
+      "name": "Volume down",
+      "description": "Makes the miniDSP quieter, down to -127 dB.",
+      "fields": {
+        "step": {
+          "name": "Step",
+          "description": "How many dB quieter."
+        }
+      }
+    },
+    "set_volume": {
+      "name": "Set volume",
+      "description": "Sets the miniDSP to an exact volume.",
+      "fields": {
+        "volume": {
+          "name": "Volume",
+          "description": "0 dB is the loudest, -127 dB the quietest."
+        }
+      }
+    },
+    "mute": {
+      "name": "Mute",
+      "description": "Mutes the miniDSP."
+    },
+    "unmute": {
+      "name": "Unmute",
+      "description": "Unmutes the miniDSP."
+    },
+    "toggle_mute": {
+      "name": "Toggle mute",
+      "description": "Unmutes the miniDSP if it is muted, otherwise mutes it."
+    },
+    "choose_preset": {
+      "name": "Choose preset",
+      "description": "Switches the miniDSP to another preset.",
+      "fields": {
+        "preset": {
+          "name": "Preset",
+          "description": "The preset to switch to."
+        }
+      }
+    },
+    "choose_source": {
+      "name": "Choose source",
+      "description": "Switches the miniDSP to another input.",
+      "fields": {
+        "source": {
+          "name": "Source",
+          "description": "The input to switch to."
+        }
+      }
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "analog": "Analog",
+        "toslink": "TOSLINK",
+        "usb": "USB"
+      }
+    }
   }
 }

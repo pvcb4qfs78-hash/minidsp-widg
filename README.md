@@ -114,8 +114,22 @@ cards:
         tap_action: { action: toggle }
 ```
 
-In automations, use the action **Button: Press** (`button.press`) with one of the
-buttons, for example `button.minidsp_volume_up`.
+## Automations and scripts
+
+When you add an action, choose your miniDSP and look under **miniDSP WI-DG**, or
+search for the action by name:
+
+| Action | Options |
+|---|---|
+| Volume up, Volume down | How many dB (1 if left empty) |
+| Set volume | -127 to 0 dB |
+| Mute, Unmute, Toggle mute | |
+| Choose preset | 1 to 4 |
+| Choose source | Analog, TOSLINK or USB |
+
+Home Assistant also lists general actions for the same controls: **Number** is the
+volume, **Switch** is mute, and **Select** is the source and preset. Avoid **Select**
+for the whole miniDSP, because it changes the source and the preset together.
 
 ## If the WI-DG isn't found automatically
 

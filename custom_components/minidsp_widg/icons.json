@@ -44,5 +44,31 @@
         }
       }
     }
+  },
+  "services": {
+    "volume_up": {
+      "service": "mdi:volume-plus"
+    },
+    "volume_down": {
+      "service": "mdi:volume-minus"
+    },
+    "set_volume": {
+      "service": "mdi:volume-high"
+    },
+    "mute": {
+      "service": "mdi:volume-off"
+    },
+    "unmute": {
+      "service": "mdi:volume-high"
+    },
+    "toggle_mute": {
+      "service": "mdi:volume-mute"
+    },
+    "choose_preset": {
+      "service": "mdi:tune-vertical"
+    },
+    "choose_source": {
+      "service": "mdi:import"
+    }
   }
 }
