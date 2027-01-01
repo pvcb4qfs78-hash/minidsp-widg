@@ -1,8 +1,8 @@
 # miniDSP WI-DG for Home Assistant
 
-Control a **miniDSP 2x4 HD** connected to a **WI-DG** from Home Assistant.
+Control a **miniDSP 2x4 HD** connected to a **miniDSP WI-DG** device from Home Assistant.
 Home Assistant talks to the WI-DG directly over your network. You don't need
-minidspd, an add-on or another computer.
+minidspd, docker, or software running on another computer.
 
 This project is heavily based on
 [minidsp-rs](https://github.com/mrene/minidsp-rs) by Mathieu Rene, see
@@ -26,7 +26,7 @@ the remote show up shortly afterwards.
 - Reserve the WI-DG's IP address in your router so that it doesn't change.
 
 Only the 2x4 HD is supported. Setup refuses other models, because their input
-numbers can differ.
+numbers can differ. The 2x4 HD must be connected to a WI-DG; no other connections are supported.
 
 ## Install
 
@@ -128,7 +128,7 @@ search for the action by name:
 | Choose input | Analog, TOSLINK or USB |
 
 Home Assistant also lists **Press button**. First pick one button, such as *Volume
-up*. Used on the whole miniDSP, it presses every button, including all four presets.
+up*. Used on the whole miniDSP, it initially selects every button, including all four presets; deselect them before choosing the one you want, or your action will press all of the buttons at once!
 
 ## If the WI-DG isn't found automatically
 
@@ -138,7 +138,7 @@ up to 254 addresses around Home Assistant's own. It can miss the WI-DG if:
 
 - Home Assistant and the WI-DG are on different networks
 - Home Assistant runs in Docker without host networking
-- the WI-DG is already set up in Home Assistant (the screen says so)
+- the WI-DG is already set up in Home Assistant (a warning screen will say so)
 - the miniDSP app is open or the miniDSP is off
 
 ## Known issue
@@ -167,9 +167,7 @@ output if you report an issue.
 
 ## Development
 
-`pip install -r requirements_test.txt`, then `pytest`. If a library is missing
-something, install again with Home Assistant's `package_constraints.txt`, as
-`.github/workflows/validate.yml` does.
+This integration was created entirely in Claude by an enthusiastic user of Home Assistant who uses a miniDSP to manage two subwoofers. Unfortunately said user has very little coding ability and needed Claude to write the code. Use at your own risk!
 
 ## Thanks
 
